@@ -1,0 +1,15 @@
+from enum import Enum
+from typing import Annotated, TypeAlias
+
+from ...core import open_enum_validator
+
+
+class XAmzTargetPutRegistryScanningConfiguration(str, Enum):
+    AMAZON_EC2_CONTAINER_REGISTRY_V20150921_PUT_REGISTRY_SCANNING_CONFIGURATION = "AmazonEC2ContainerRegistry_V20150921.PutRegistryScanningConfiguration"
+
+    __str__ = str.__str__
+
+
+XAmzTargetPutRegistryScanningConfigurationOrStr: TypeAlias = Annotated[
+    XAmzTargetPutRegistryScanningConfiguration | str, open_enum_validator(XAmzTargetPutRegistryScanningConfiguration)
+]
